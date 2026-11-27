@@ -2,7 +2,9 @@
 
 Accept nonoverlapping cues in timestamp order and mark the last closed cue for export.
 
-Audio, images and video · framework · 0.1.1
+Audio, images and video · framework · 0.1.2
+
+Framework bird: Great horned owl.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- begin 10 end 15 begin 15 end 19 export 0
 ## Try the published project
 
 ```sh
-nest demo subtitle_clock@0.1.1
+nest demo subtitle_clock@0.1.2
 blyxc native-run subtitle_clock-demo/main.blyx
 ```
 
-Install with `nest add subtitle_clock@0.1.1` and import `vendor::subtitle_clock::subtitle_clock`.
+Install with `nest add subtitle_clock@0.1.2` and import `vendor::subtitle_clock::subtitle_clock`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
