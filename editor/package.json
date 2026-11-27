@@ -1,0 +1,28 @@
+{
+  "name": "blyx-subtitle-clock",
+  "displayName": "Subtitle Clock for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Accept nonoverlapping cues in timestamp order and mark the last closed cue for export.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/subtitle_clock.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-subtitle-clock.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

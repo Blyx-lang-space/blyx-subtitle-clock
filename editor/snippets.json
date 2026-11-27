@@ -1,0 +1,27 @@
+{
+  "subtitle_clock_start": {
+    "prefix": "subtitle_clock_start",
+    "body": "subtitle_clock_start()",
+    "description": "Subtitle Clock \u00b7 Accept nonoverlapping cues in timestamp order and mark the last closed cue for export."
+  },
+  "subtitle_clock_step": {
+    "prefix": "subtitle_clock_step",
+    "body": "subtitle_clock_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Subtitle Clock \u00b7 Accept nonoverlapping cues in timestamp order and mark the last closed cue for export."
+  },
+  "subtitle_clock_command": {
+    "prefix": "subtitle_clock_command",
+    "body": "subtitle_clock_command(${1:snapshot})",
+    "description": "Subtitle Clock \u00b7 Accept nonoverlapping cues in timestamp order and mark the last closed cue for export."
+  },
+  "subtitle_clock_replay": {
+    "prefix": "subtitle_clock_replay",
+    "body": "subtitle_clock_replay(${1:events}, ${2:values})",
+    "description": "Subtitle Clock \u00b7 Accept nonoverlapping cues in timestamp order and mark the last closed cue for export."
+  },
+  "Import subtitle_clock": {
+    "prefix": "use_subtitle_clock",
+    "body": "use vendor::subtitle_clock::subtitle_clock;",
+    "description": "Import the installed Subtitle Clock module"
+  }
+}

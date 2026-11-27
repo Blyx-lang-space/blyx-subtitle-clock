@@ -1,0 +1,6 @@
+write_start
+write_end
+reject
+write_start
+write_end
+seal_track

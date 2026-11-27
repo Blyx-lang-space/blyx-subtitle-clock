@@ -1,0 +1,38 @@
+use std::cli;
+use vendor::subtitle_clock::subtitle_clock;
+
+fn main() {
+    let mut state = subtitle_clock_start();
+    state = subtitle_clock_step(state, "begin", 10.0);
+    println!(subtitle_clock_command(state));
+    state = subtitle_clock_step(state, "end", 15.0);
+    println!(subtitle_clock_command(state));
+    state = subtitle_clock_step(state, "begin", 14.0);
+    println!(subtitle_clock_command(state));
+    state = subtitle_clock_step(state, "begin", 15.0);
+    println!(subtitle_clock_command(state));
+    state = subtitle_clock_step(state, "end", 19.0);
+    println!(subtitle_clock_command(state));
+    state = subtitle_clock_step(state, "export", 0.0);
+    println!(subtitle_clock_command(state));
+    println!(len(subtitle_clock_step([], "bad", 0.0)));
+    println!(subtitle_clock_command(subtitle_clock_step(subtitle_clock_start(), "unrecognized", 0.0)));
+    println!(len(subtitle_clock_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "begin");
+    events = args_push(events, "end");
+    events = args_push(events, "begin");
+    events = args_push(events, "end");
+    events = args_push(events, "export");
+    println!(subtitle_clock_command(subtitle_clock_replay(events, [10, 15, 15, 19, 0])));
+    let branch_0 = subtitle_clock_step([0, 0, 0], "begin", 0.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && subtitle_clock_command(branch_0) == "write_start");
+    let branch_1 = subtitle_clock_step([1, 0, 0], "end", 1.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 1.0 && subtitle_clock_command(branch_1) == "write_end");
+    let branch_2 = subtitle_clock_step([2, 0, 0], "begin", 0.0);
+    println!(at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && subtitle_clock_command(branch_2) == "write_start");
+    let branch_3 = subtitle_clock_step([2, 0, 0], "export", 0.0);
+    println!(at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && subtitle_clock_command(branch_3) == "seal_track");
+    let branch_4 = subtitle_clock_step([1, 0, 0], "discard", 0.0);
+    println!(at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && subtitle_clock_command(branch_4) == "discard_cue");
+}
