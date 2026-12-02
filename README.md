@@ -4,7 +4,7 @@
 
 Accept nonoverlapping cues in timestamp order and mark the last closed cue for export.
 
-Audio, images and video · framework · 0.1.2
+Audio, images and video · framework · 0.1.3
 
 Framework bird: Great horned owl.
 
@@ -49,3 +49,20 @@ blyxc native-run subtitle_clock-demo/main.blyx
 Install with `nest add subtitle_clock@0.1.2` and import `vendor::subtitle_clock::subtitle_clock`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
+
+<!-- blyx-installation-check -->
+## Check the installation
+
+After extracting the Nest archive, run this command from the directory containing `vendor/`. The check uses the Blyx 0.2.3 general native toolchain.
+
+```sh
+blyxc native-run vendor/subtitle_clock/verify_install.blyx
+```
+
+On success it prints `subtitle_clock: installation checks passed` and exits with status 0. A failure prints its check number and description on standard error and exits with status 1. The cases exercise the package's state transitions, rejected inputs and replay.
+
+To call the 15 checks from your own Blyx test program, import `vendor::subtitle_clock::verification` and call `subtitle_clock_verify_install()`. The function returns zero on success or the first failed check number. Pass the number to `subtitle_clock_check_name(code)` to retrieve the description.
+
+The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/framework-editors-2026.12/editors/frameworks) also documents the editor editions.
+
+<!-- /blyx-installation-check -->

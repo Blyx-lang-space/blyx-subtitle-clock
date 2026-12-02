@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = subtitle_clock_verify_install();
+    if failed != 0 {
+        stderr_line("subtitle_clock: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(subtitle_clock_check_name(failed));
+        process_exit(1);
+    }
+    println!("subtitle_clock: installation checks passed");
+}

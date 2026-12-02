@@ -1,0 +1,60 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use subtitle_clock;
+
+pub fn subtitle_clock_verify_install() -> i64 {
+    let mut state = subtitle_clock_start();
+    state = subtitle_clock_step(state, "begin", 10.0);
+    if (subtitle_clock_command(state)) != "write_start" { return 1; }
+    state = subtitle_clock_step(state, "end", 15.0);
+    if (subtitle_clock_command(state)) != "write_end" { return 2; }
+    state = subtitle_clock_step(state, "begin", 14.0);
+    if (subtitle_clock_command(state)) != "reject" { return 3; }
+    state = subtitle_clock_step(state, "begin", 15.0);
+    if (subtitle_clock_command(state)) != "write_start" { return 4; }
+    state = subtitle_clock_step(state, "end", 19.0);
+    if (subtitle_clock_command(state)) != "write_end" { return 5; }
+    state = subtitle_clock_step(state, "export", 0.0);
+    if (subtitle_clock_command(state)) != "seal_track" { return 6; }
+    if (len(subtitle_clock_step([], "bad", 0.0))) != 0 { return 7; }
+    if (subtitle_clock_command(subtitle_clock_step(subtitle_clock_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(subtitle_clock_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "begin");
+    events = args_push(events, "end");
+    events = args_push(events, "begin");
+    events = args_push(events, "end");
+    events = args_push(events, "export");
+    if (subtitle_clock_command(subtitle_clock_replay(events, [10, 15, 15, 19, 0]))) != "seal_track" { return 10; }
+    let branch_0 = subtitle_clock_step([0, 0, 0], "begin", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && subtitle_clock_command(branch_0) == "write_start") != true { return 11; }
+    let branch_1 = subtitle_clock_step([1, 0, 0], "end", 1.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 1.0 && subtitle_clock_command(branch_1) == "write_end") != true { return 12; }
+    let branch_2 = subtitle_clock_step([2, 0, 0], "begin", 0.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && subtitle_clock_command(branch_2) == "write_start") != true { return 13; }
+    let branch_3 = subtitle_clock_step([2, 0, 0], "export", 0.0);
+    if (at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && subtitle_clock_command(branch_3) == "seal_track") != true { return 14; }
+    let branch_4 = subtitle_clock_step([1, 0, 0], "discard", 0.0);
+    if (at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && subtitle_clock_command(branch_4) == "discard_cue") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn subtitle_clock_check_name(code: i64) -> str {
+    if code == 1 { return "begin 10.0: write_start"; }
+    if code == 2 { return "end 15.0: write_end"; }
+    if code == 3 { return "begin 14.0: reject"; }
+    if code == 4 { return "begin 15.0: write_start"; }
+    if code == 5 { return "end 19.0: write_end"; }
+    if code == 6 { return "export 0.0: seal_track"; }
+    if code == 7 { return "len(subtitle_clock_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "subtitle_clock_command(subtitle_clock_step(subtitle_clock_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(subtitle_clock_replay(args_new(), [1]))"; }
+    if code == 10 { return "subtitle_clock_command(subtitle_clock_replay(events, [10, 15, 15, 19, 0]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && subtitle_clock_command(branch_0) == \"write_start\""; }
+    if code == 12 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 1.0 && subtitle_clock_command(branch_1) == \"write_end\""; }
+    if code == 13 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && subtitle_clock_command(branch_2) == \"write_start\""; }
+    if code == 14 { return "at(branch_3, 0) == 3.0 && at(branch_3, 1) == 0.0 && subtitle_clock_command(branch_3) == \"seal_track\""; }
+    if code == 15 { return "at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && subtitle_clock_command(branch_4) == \"discard_cue\""; }
+    ""
+}
