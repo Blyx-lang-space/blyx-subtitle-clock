@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use subtitle_clock;
+
+fn main() {
+    let initial = subtitle_clock_cursor();
+    let first = subtitle_clock_replay_window(initial, 0, args_push(args_new(), "begin"), [10.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_new(), "begin"), "end"), "begin"), "end"), "export");
+    let values = [10.0, 15.0, 15.0, 19.0, 0.0];
+    let finished = subtitle_clock_replay_window(first, 0, remaining, values);
+    let repeated = subtitle_clock_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(subtitle_clock_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
